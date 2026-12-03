@@ -1,0 +1,367 @@
+/* =========================================
+   TODO 1: تعريف متغيرات CSS داخل :root
+   ========================================= */
+:root {
+    --primary: #4caf50;
+    --primary-hover: #388e3c;
+    --bg-dark: #0f0f1a;
+    --bg-card: #1a1a2e;
+    --text: #e0e0e0;
+    --text-muted: #a0a0b8;
+    --spacing-sm: 1rem;
+    --spacing-md: 2rem;
+    --spacing-lg: 4rem;
+    --radius: 12px;
+    --transition: all 0.3s ease;
+}
+
+/* =========================================
+   تنسيقات أساسية عامة للصفحة
+   ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text);
+    line-height: 1.6;
+    direction: rtl;
+}
+
+section {
+    padding: var(--spacing-lg) 10%;
+}
+
+h2 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+    color: #ffffff;
+}
+
+.section-subtitle {
+    color: var(--text-muted);
+    margin-bottom: var(--spacing-md);
+}
+
+/* =========================================
+   TODO 2: شريط التنقل مع تأثيرات الانتقال
+   ========================================= */
+header, .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 10%;
+    background-color: rgba(15, 15, 26, 0.95);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.logo {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: var(--primary);
+    text-decoration: none;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 1.8rem;
+}
+
+.nav-link {
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 500;
+    position: relative;
+    padding-bottom: 5px;
+    transition: var(--transition);
+}
+
+.nav-link:hover {
+    color: var(--primary);
+}
+
+/* العنصر الوهمي للخط السفلي */
+.nav-link::after {
+    content: "";
+    display: block;
+    height: 2px;
+    background: var(--primary);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.3s ease;
+}
+
+.nav-link:hover::after {
+    transform: scaleX(1);
+}
+
+/* =========================================
+   TODO 3: نص القسم الرئيسي مع حركة ظهور تدريجي
+   ========================================= */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero, .hero-section {
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+/* تطبيق الحركة مع تأخيرات متتالية */
+.hero-greeting {
+    color: var(--primary);
+    font-size: 1.2rem;
+    animation: fadeInUp 0.8s ease-out 0.1s both;
+}
+
+.hero-title, .hero h1 {
+    font-size: 3.2rem;
+    color: #ffffff;
+    margin: 0.5rem 0;
+    animation: fadeInUp 0.8s ease-out 0.3s both;
+}
+
+.hero-subtitle, .hero h2 {
+    font-size: 1.6rem;
+    color: var(--text-muted);
+    animation: fadeInUp 0.8s ease-out 0.5s both;
+}
+
+.hero-description, .hero p {
+    max-width: 600px;
+    margin: 1rem 0 2rem;
+    animation: fadeInUp 0.8s ease-out 0.7s both;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 1rem;
+    animation: fadeInUp 0.8s ease-out 0.9s both;
+}
+
+.btn {
+    padding: 0.8rem 1.6rem;
+    border-radius: var(--radius);
+    text-decoration: none;
+    font-weight: bold;
+    transition: var(--transition);
+    display: inline-block;
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+}
+
+.btn-outline {
+    border: 2px solid var(--primary);
+    color: var(--primary);
+}
+
+.btn-outline:hover {
+    background-color: var(--primary);
+    color: #ffffff;
+    transform: translateY(-3px);
+}
+
+/* =========================================
+   TODO 4: بطاقات المهارات مع تكبير عند التمرير
+   ========================================= */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.skill-card {
+    background-color: var(--bg-card);
+    padding: 2rem;
+    border-radius: var(--radius);
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: var(--transition);
+}
+
+.skill-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 25px rgba(76, 175, 80, 0.35);
+    border-color: var(--primary);
+}
+
+.skill-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.skill-card h3 {
+    color: #ffffff;
+    margin-bottom: 0.5rem;
+}
+
+.skill-card p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+/* =========================================
+   TODO 5: بطاقات المشاريع مع طبقة فوق الصورة
+   ========================================= */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.project-card {
+    background-color: var(--bg-card);
+    border-radius: var(--radius);
+    overflow: hidden;
+    position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: var(--transition);
+}
+
+.project-image-wrapper {
+    position: relative;
+    overflow: hidden;
+    height: 220px;
+}
+
+.project-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.project-card:hover img {
+    transform: scale(1.08);
+}
+
+/* الطبقة العلوية (Overlay) */
+.project-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 15, 26, 0.85);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.project-card:hover .project-overlay {
+    opacity: 1;
+}
+
+.project-overlay h3 {
+    color: #ffffff;
+    font-size: 1.3rem;
+}
+
+.project-overlay .btn-view {
+    background-color: var(--primary);
+    color: #ffffff;
+    padding: 0.5rem 1.4rem;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: var(--transition);
+}
+
+.project-overlay .btn-view:hover {
+    background-color: var(--primary-hover);
+    transform: scale(1.05);
+}
+
+.project-info {
+    padding: 1.5rem;
+}
+
+/* =========================================
+   TODO 6: حركات تظهر مع التمرير (CSS فقط)
+   ========================================= */
+.skills-section {
+    animation: fadeInUp 0.8s ease-out 0.2s both;
+}
+
+.projects-section {
+    animation: fadeInUp 0.8s ease-out 0.4s both;
+}
+
+.contact-section {
+    text-align: center;
+    animation: fadeInUp 0.8s ease-out 0.6s both;
+}
+
+/* دعم الحركات الحديثة المرتبطة بالتمرير في المتصفحات الداعمة */
+@supports (animation-timeline: view()) {
+    .skills-section,
+    .projects-section,
+    .contact-section {
+        animation: fadeInUp linear both;
+        animation-timeline: view();
+        animation-range: entry 10% cover 30%;
+    }
+}
+
+/* =========================================
+   تذييل الصفحة (Footer)
+   ========================================= */
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin: 1.5rem 0;
+}
+
+.social-links a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: bold;
+    transition: var(--transition);
+}
+
+.social-links a:hover {
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+footer {
+    text-align: center;
+    padding: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
